@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomtrack ABA dashboard concept</title>
+<meta name="description" content="Concept redesign of an ABA therapy platform: role-based dashboards for BCBAs, RBTs, parents, admins and billing, live session data collection, a parent app and server-checked permissions. Sample data only.">
+<meta name="theme-color" content="#0b2a2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='1' width='10' height='10' rx='3' fill='%23ff6b4a'/%3E%3Crect x='21' y='11' width='10' height='10' rx='3' fill='%23ffcf5c'/%3E%3Crect x='11' y='21' width='10' height='10' rx='3' fill='%238fd0ea'/%3E%3Crect x='1' y='11' width='10' height='10' rx='3' fill='%2313857b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://assets.mixkit.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><rect x="11" y="1" width="10" height="10" rx="3" fill="#ff6b4a"/><rect x="21" y="11" width="10" height="10" rx="3" fill="#ffcf5c"/><rect x="11" y="21" width="10" height="10" rx="3" fill="#8fd0ea"/><rect x="1" y="11" width="10" height="10" rx="3" fill="#13857b"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.6 6.5-5.6s5.8 2 6.5 5.6M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.6c2 .6 3.2 2.4 3.6 5.4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m8 15 4-5 3 3 5-6"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5 9.4 5 7.5 6.3 7.5 8.3c0 4.7 9 2.6 9 7.4 0 2-1.9 3.3-4.5 3.3-2.4 0-4.2-1-4.8-2.7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 8v5M12 16.2v.1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7zM19 16c.2 1.7.9 2.4 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.1 2.3-.8 2.5-2.5z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v5m0-2a1.5 1.5 0 0 1 3 0v5c0 4-2.7 7-7 7-3.2 0-5-1.6-6.4-4L4.3 13a1.5 1.5 0 0 1 2.5-1.6L8 13"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Bloomtrack</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#dashboards">Dashboards</a>
+    <a href="#session">Sessions</a>
+    <a href="#parents">Parents</a>
+    <a href="#security">Security</a>
+    <a href="#plan">Plan</a>
+  </nav>
+  <a class="btn btn-sm" href="#dashboards">Open the demo</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="blocks" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <p class="pill"><span class="dot"></span>Concept redesign for an ABA care platform</p>
+    <h1 class="h-xl" data-split>Every child's progress, <em>clear</em> at a glance.</h1>
+    <p class="lead">One calm, polished platform for BCBAs, RBTs, parents and clinic teams. Everyone opens it and sees what matters today.</p>
+    <div class="cta-row">
+      <a class="btn" href="#dashboards">Explore the dashboards <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#session"><svg class="ic"><use href="#i-play"/></svg>Try a live session</a>
+    </div>
+    <ul class="hero-facts">
+      <li><b>5</b>role-based dashboards</li>
+      <li><b>1</b>design system for every page</li>
+      <li><b>24/7</b>permissions checked on the server</li>
+    </ul>
+  </div>
+
+  <div class="reel-wrap">
+    <div class="reel" id="reel">
+      <video autoplay muted loop playsinline preload="metadata" poster="https://assets.mixkit.co/videos/26229/26229-thumb-720-0.jpg">
+        <source src="https://assets.mixkit.co/videos/26229/26229-720.mp4" type="video/mp4">
+      </video>
+      <div class="reel-shade"></div>
+      <p class="reel-cap">Table-time teaching, captured in real time</p>
+    </div>
+    <div class="chips" aria-hidden="true">
+      <div class="chip c1"><span class="ico" style="background:#e3f3ef;color:#0e6b63"><svg class="ic"><use href="#i-target"/></svg></span><div><b>Requests help · 88%</b>on his own, session 19</div></div>
+      <div class="chip c2"><span class="ico" style="background:#fff4d6;color:#8a5a00"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Mastery reached</b>3 sessions above 80%</div></div>
+      <div class="chip c3"><span class="ico" style="background:#ffe9e3;color:#b23d22"><svg class="ic"><use href="#i-spark"/></svg></span><div><b>Session note drafted</b>Ready for BCBA review</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARDS -->
+<section class="band light" id="dashboards">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-lg" data-split>Five roles. Each one sees what matters today.</h2>
+      <p>Switch roles to see how the same platform changes for each person. The menu, the numbers and the actions all follow that person's permissions.</p>
+    </div>
+    <div class="roles" role="tablist" aria-label="Choose a role" id="roles"></div>
+  </div>
+  <div class="stage">
+    <div class="app" id="app">
+      <div class="app-bar"><i></i><i></i><i></i><span class="url" id="url">app.bloomtrack.example/bcba</span></div>
+      <div class="app-body">
+        <aside class="side">
+          <div class="side-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Bloomtrack</div>
+          <nav id="sideNav" aria-label="App menu"></nav>
+          <div class="side-user" id="sideUser"></div>
+        </aside>
+        <div class="main">
+          <header class="top">
+            <div><p class="date" id="today"></p><h3 id="greet">Good morning</h3></div>
+            <div class="top-tools">
+              <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search clients, goals, notes" aria-label="Search"></label>
+              <button class="icon-btn" type="button" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><span class="badge">3</span></button>
+            </div>
+          </header>
+          <div class="view" id="view" role="tabpanel"></div>
+        </div>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+  </div>
+  <p class="sample">Sample data for this demo. Not real clients or staff.</p>
+</section>
+
+<!-- SESSION -->
+<section class="band dark" id="session">
+  <div class="wrap split2">
+    <div class="copy">
+      <h2 class="h-lg" data-split>Data collection that keeps up with the child.</h2>
+      <p class="lead-sm">RBTs record data in the middle of busy sessions, often with one hand. So this screen is big, simple and fast.</p>
+      <ul class="ticks">
+        <li><svg class="ic"><use href="#i-check"/></svg>Big buttons you can tap without looking twice</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Prompt level in one tap</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>The behavior plan is right there when you need it</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Session note drafted when you finish</li>
+      </ul>
+      <p class="hint"><svg class="ic"><use href="#i-hand"/></svg>Try it: tap the buttons on the tablet, then end the session.</p>
+    </div>
+
+    <div class="device-wrap">
+      <div class="tablet" id="tablet">
+        <div class="screen">
+          <div class="s-top">
+            <div class="who"><span class="av" style="background:#13857b">LT</span><div><b>Liam T.</b><small>Clinic · Room 2</small></div></div>
+            <div class="rec"><i></i><span id="timer">00:41:07</span></div>
+          </div>
+          <div class="s-tabs" id="sTabs">
+            <button type="button" class="on">Labels colors</button>
+            <button type="button">Requests items</button>
+            <button type="button">Copies actions</button>
+          </div>
+          <div class="s-target">
+            <div class="s-q"><p>Show a color card and ask: “What color?”</p><span class="mini" id="tStat"></span></div>
+            <div class="trials" id="trials" aria-live="polite"></div>
+          </div>
+          <div class="s-acts">
+            <button type="button" class="act ok" data-act="I"><svg class="ic"><use href="#i-check"/></svg><b>Correct</b><small>On his own</small></button>
+            <button type="button" class="act pr" data-act="P"><svg class="ic"><use href="#i-hand"/></svg><b>Prompted</b><small id="pLabel">Model prompt</small></button>
+            <button type="button" class="act no" data-act="N"><svg class="ic"><use href="#i-x"/></svg><b>No response</b><small>Or incorrect</small></button>
+          </div>
+          <div class="s-prompts" id="prompts" role="radiogroup" aria-label="Prompt level"></div>
+          <div class="s-beh">
+            <div class="beh"><span>Elopement</span><div class="ctr"><button type="button" data-b="elope" data-d="-1" aria-label="Elopement minus one">−</button><b id="b-elope">2</b><button type="button" data-b="elope" data-d="1" aria-label="Elopement plus one">+</button></div></div>
+            <div class="beh"><span>Vocal protest</span><div class="ctr"><button type="button" data-b="protest" data-d="-1" aria-label="Vocal protest minus one">−</button><b id="b-protest">0</b><button type="button" data-b="protest" data-d="1" aria-label="Vocal protest plus one">+</button></div></div>
+            <div class="beh"><span>Tantrum time</span><div class="ctr"><button type="button" class="dur" id="durBtn">Start</button><b id="durT">0:00</b></div></div>
+          </div>
+          <div class="s-bip"><svg class="ic"><use href="#i-shield"/></svg><p><b>Behavior plan:</b> if Liam runs off, calmly block the door, keep it low-key and guide him back to the task.</p></div>
+          <div class="s-foot">
+            <span class="saved" id="saved"><svg class="ic"><use href="#i-check"/></svg>Saved</span>
+            <button type="button" class="ghost-btn" id="undo"><svg class="ic"><use href="#i-undo"/></svg>Undo</button>
+            <button type="button" class="end" id="endS">End session</button>
+          </div>
+          <div class="draft" id="draft" hidden>
+            <div class="draft-card">
+              <div class="ph"><h4><svg class="ic"><use href="#i-spark"/></svg>Session note drafted</h4><button type="button" class="x" id="draftX" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+              <p id="draftText"></p>
+              <div class="draft-acts"><button type="button" class="ghost-btn" id="draftEdit">Edit note</button><button type="button" class="end" id="draftSend">Sign and send to BCBA</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS / FILM STRIP -->
+<section class="moments" id="moments">
+  <div class="moments-head">
+    <h2 class="h-lg" data-split>Behind every data point is a child learning something new.</h2>
+    <p>The design stays warm and human, never cold or clinical. Scroll through the moments the platform is built for.</p>
+  </div>
+  <div class="strip" id="strip">
+    <div class="strip-track" id="track"></div>
+  </div>
+</section>
+
+<!-- PARENTS -->
+<section class="band light" id="parents">
+  <div class="wrap split2 rev">
+    <div class="copy">
+      <h2 class="h-lg" data-split>Parents see progress in plain words.</h2>
+      <p class="lead-sm muted">No charts full of clinical terms. Just what their child learned, what comes next and how to help at home.</p>
+      <ul class="ticks light-ticks">
+        <li><svg class="ic"><use href="#i-check"/></svg>Goals written in everyday language</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Home practice tips from the BCBA</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Next session and messages in one place</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Parents only ever see their own child</li>
+      </ul>
+    </div>
+    <div class="parent-visual" id="pv">
+      <div class="pv-video">
+        <video muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/46049/46049-thumb-720-0.jpg">
+          <source src="https://assets.mixkit.co/videos/46049/46049-720.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <div class="p-status"><b>9:41</b><span class="bars"><i></i><i></i><i></i></span></div>
+          <div class="p-hello"><small>Hi, Maya's family</small><h4>Maya had a great week</h4></div>
+          <div class="p-hero">
+            <svg viewBox="0 0 120 92" aria-hidden="true" class="p-art">
+              <defs>
+                <clipPath id="cb1"><rect x="20" y="52" width="30" height="30" rx="6"/></clipPath>
+                <clipPath id="cb2"><rect x="52" y="52" width="30" height="30" rx="6"/></clipPath>
+                <clipPath id="cb3"><rect x="36" y="20" width="30" height="30" rx="6"/></clipPath>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#ffe9c2"/></linearGradient>
+              </defs>
+              <rect width="120" height="92" rx="14" fill="url(#sky)"/>
+              <circle cx="98" cy="20" r="10" fill="#ffcf5c"/>
+              <circle cx="98" cy="20" r="15" fill="#ffcf5c" opacity=".25"/>
+              <ellipse cx="54" cy="84" rx="44" ry="5" fill="#0b2a2a" opacity=".1"/>
+              <path d="M84 84h22l-6-8z" fill="#0b2a2a" opacity=".06"/>
+              <g clip-path="url(#cb1)"><rect x="20" y="52" width="30" height="30" fill="#ff6b4a"/><rect x="43" y="52" width="7" height="30" fill="#e0502f"/><rect x="20" y="52" width="30" height="3" fill="#ff9a80"/></g>
+              <text x="33" y="73.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#fff">A</text>
+              <g clip-path="url(#cb2)"><rect x="52" y="52" width="30" height="30" fill="#8fd0ea"/><rect x="75" y="52" width="7" height="30" fill="#62b6d6"/><rect x="52" y="52" width="30" height="3" fill="#c0e7f5"/></g>
+              <text x="65" y="73.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#fff">B</text>
+              <g clip-path="url(#cb3)"><rect x="36" y="20" width="30" height="30" fill="#ffcf5c"/><rect x="59" y="20" width="7" height="30" fill="#efb53a"/><rect x="36" y="20" width="30" height="3" fill="#ffe39b"/></g>
+              <text x="49" y="41.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="17" fill="#fff">A</text>
+              <path d="M51 20c0-6 1-10 3-14" stroke="#2f9a5c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M53.5 9c4-4 9-4 12-2-3 4-8 5-12 2z" fill="#3bb273"/>
+              <path d="M52.5 13c-3-3.6-7.6-3.8-10.4-2 2.6 3.6 7 4.4 10.4 2z" fill="#4cc283"/>
+            </svg>
+            <div class="p-big"><b>3</b><span>new skills this month</span></div>
+          </div>
+          <div class="p-goals">
+            <div class="pg"><p>Asks for help with words</p><div class="pb"><i style="--w:88%"></i></div><small>Almost there</small></div>
+            <div class="pg"><p>Waits for her turn</p><div class="pb"><i style="--w:64%;background:#ffcf5c"></i></div><small>Getting better every week</small></div>
+            <div class="pg"><p>Brushes teeth on her own</p><div class="pb"><i style="--w:70%;background:#ff6b4a"></i></div><small>7 of 10 steps</small></div>
+          </div>
+          <div class="p-next"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span><div><b>Next session: tomorrow, 9:00</b><small>With Jordan, at home</small></div></div>
+          <div class="p-msg"><span class="av sm" style="background:#13857b">SK</span><p>“Maya asked for help 12 times today without a reminder!” <small>Sara, BCBA</small></p></div>
+          <nav class="p-tabs" aria-hidden="true"><svg class="ic on"><use href="#i-home"/></svg><svg class="ic"><use href="#i-chart"/></svg><svg class="ic"><use href="#i-calendar"/></svg><svg class="ic"><use href="#i-message"/></svg></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="band ink" id="security">
+  <div class="wrap">
+    <div class="sec-split">
+      <div>
+        <h2 class="h-lg" data-split>Every role sees only what it should.</h2>
+        <p class="lead-sm">Permissions are checked on the server for every request, not just hidden in the menu. Tap a role below to see exactly what it can do.</p>
+      </div>
+      <svg class="shield-art" viewBox="0 0 240 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="sh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa395"/><stop offset="1" stop-color="#0e6b63"/></linearGradient>
+          <linearGradient id="sh2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd978"/><stop offset="1" stop-color="#f2b437"/></linearGradient>
+          <clipPath id="shc"><path d="M120 14l84 30v62c0 50-35 84-84 98-49-14-84-48-84-98V44z"/></clipPath>
+        </defs>
+        <ellipse cx="128" cy="210" rx="78" ry="8" fill="#000" opacity=".25"/>
+        <path d="M120 14l84 30v62c0 50-35 84-84 98-49-14-84-48-84-98V44z" fill="url(#sh1)"/>
+        <g clip-path="url(#shc)"><rect x="120" y="0" width="100" height="220" fill="#0b2a2a" opacity=".22"/></g>
+        <path d="M120 30l68 24v52c0 41-28 69-68 81-40-12-68-40-68-81V54z" fill="none" stroke="#7fe0d2" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M100 98V84a20 20 0 0 1 40 0v14" fill="none" stroke="#e8f6f3" stroke-width="10" stroke-linecap="round"/>
+        <rect x="88" y="96" width="64" height="54" rx="12" fill="url(#sh2)"/>
+        <rect x="120" y="96" width="32" height="54" rx="0" fill="#c98f1b" opacity=".35"/>
+        <rect x="88" y="96" width="64" height="5" rx="2.5" fill="#fff3c9" opacity=".8"/>
+        <circle cx="120" cy="118" r="7" fill="#0b2a2a"/>
+        <path d="M117 122h6l2 14h-10z" fill="#0b2a2a"/>
+      </svg>
+    </div>
+    <div class="roles on-ink" id="permRoles" role="tablist" aria-label="Show permissions for a role"></div>
+    <div class="scroll matrix-wrap"><table class="matrix" id="matrix"></table></div>
+    <ul class="sec-points">
+      <li><svg class="ic"><use href="#i-shield"/></svg><b>Checked on the server</b><span>Every request is checked, so a hidden button is never the only lock.</span></li>
+      <li><svg class="ic"><use href="#i-log"/></svg><b>Full audit log</b><span>See who opened or changed a record, and when.</span></li>
+      <li><svg class="ic"><use href="#i-power"/></svg><b>Auto sign-out</b><span>Shared clinic tablets lock after a few idle minutes.</span></li>
+      <li><svg class="ic"><use href="#i-key"/></svg><b>Encrypted data</b><span>Protected in transit and at rest, built with HIPAA in mind.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="band light" id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-lg" data-split>How we get there, step by step.</h2>
+      <p>We improve the platform you already have. No rebuild from zero. You see and approve each design before it is built.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li><span class="dot"></span><h3>Review</h3><p>We go through every screen together and list the design, workflow and permission problems by priority.</p></li>
+      <li><span class="dot"></span><h3>Design system</h3><p>One set of colors, fonts and components, so every page feels like the same polished product.</p></li>
+      <li class="first"><span class="dot"></span><h3>Dashboards</h3><p>Redesign one role at a time, starting with the one your team uses most.</p><span class="flag">First milestone</span></li>
+      <li><span class="dot"></span><h3>Workflows and permissions</h3><p>Fix the broken flows and make sure every permission is checked on the server.</p></li>
+      <li><span class="dot"></span><h3>Polish and launch</h3><p>Test on desktop, tablet and phone, then release safely with your team.</p></li>
+      <span class="bar" aria-hidden="true"></span>
+    </ol>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" id="finale">
+  <video muted loop playsinline preload="none" poster="https://assets.mixkit.co/videos/48169/48169-thumb-720-0.jpg">
+    <source src="https://assets.mixkit.co/videos/48169/48169-720.mp4" type="video/mp4">
+  </video>
+  <div class="finale-shade"></div>
+  <div class="finale-copy">
+    <h2 class="h-xl" data-split>Clear for clinicians. Calm for families.</h2>
+    <p>This concept shows the direction. Next, we apply it to your real platform, one dashboard at a time.</p>
+    <a class="btn" href="#dashboards">See the dashboards again <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>Bloomtrack</span></div>
+  <p>Bloomtrack is a concept name for this demo. All names and numbers are sample data. Videos from Mixkit, used under its free license.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>
