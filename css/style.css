@@ -32,6 +32,7 @@ h1,h2,h3,h4{margin:0;font-weight:600}
 .dark{background:var(--ink);color:var(--on-dark)}
 .ink{background:var(--deep);color:var(--on-dark)}
 .muted{color:var(--muted)}
+.band,.stage,.finale{overflow-x:clip}
 .scroll{overflow-x:auto}
 
 /* type */
